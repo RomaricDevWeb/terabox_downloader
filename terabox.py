@@ -39,12 +39,8 @@ def main():
         download_path = 'downloads' + file_path
         temp_path = download_path + '.aria2'
 
-        # remove temp aria2 file if exists
-        if(path_exists(temp_path)):
-            remove_file(temp_path)
-            remove_file(download_path)
-
-        if(path_exists(download_path)):
+        # an .aria2 file means the download was interrupted: aria2 resumes it
+        if(path_exists(download_path) and not path_exists(temp_path)):
             print(f'[{i}/{j}][exists] {file_name}')
             i += 1
         else:
