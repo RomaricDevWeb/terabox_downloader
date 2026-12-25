@@ -19,7 +19,8 @@ Terabox Downloader is a tool designed to bypass download speed restrictions impo
 ## Login
 
 TeraBox only gives download links to logged-in users. Log in to TeraBox in a browser, copy the
-value of the `ndus` cookie and save it in a file named `cookie.txt` next to `terabox.py`
+value of the `ndus` cookie (or a whole Cookie-Editor JSON export) and save it in a file named
+`cookie.txt` next to `terabox.py`
 (or in the `TERABOX_NDUS` environment variable).
 
 This cookie gives access to your account: never share it. `cookie.txt` is ignored by git and is

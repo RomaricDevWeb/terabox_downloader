@@ -36,7 +36,9 @@ def load_cookie() -> bool:
     if not value and os.path.exists(COOKIE_FILE):
         with open(COOKIE_FILE, 'r', encoding='utf-8') as file:
             value = file.read()
-    match = re.search(r'ndus=([^;\s]+)', value)
+    # Accept a cookie string, a Cookie-Editor JSON export, or the bare value
+    match = (re.search(r'ndus=([^;\s]+)', value)
+             or re.search(r'"name"\s*:\s*"ndus"\s*,\s*"value"\s*:\s*"([^"]+)"', value))
     value = match.group(1) if match else value.strip()
     if not value:
         return False
