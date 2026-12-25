@@ -1,7 +1,7 @@
 from utils.utils import *
 from helpers.helpers import *
 
-if __name__ == '__main__':
+def main():
     
     # FILE "file 0-1.txt"
     # url = 'https://terabox.app/s/1VYMdjlhHyTBnwXaZbuuFTA'
@@ -50,6 +50,17 @@ if __name__ == '__main__':
         else:
             dl_url = get_download(short_url=short_url, pwd=pwd, shareid=shareid, uk=uk, sign=sign, timestamp=timestamp, fs_id=fs_id)
             check_path(download_dir)
-            download(dl_url, download_dir)
+            download(dl_url, download_dir, file_name, get_download_headers(dl_url))
             print(f'[{i}/{j}][downloaded] {file_name}')
             i += 1
+
+
+if __name__ == '__main__':
+    try:
+        if not load_cookie():
+            print('Warning: no TeraBox login found, see "Login" in README.md')
+        main()
+    except CustomError as e:
+        raise SystemExit(f'Error: {e}')
+    except subprocess.CalledProcessError:
+        raise SystemExit('Error: aria2 could not download the file')

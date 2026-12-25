@@ -19,9 +19,12 @@ def write_json(data:Dict[Any, Any], file_path:str) -> None:
         json.dump(data, file, indent = 4, ensure_ascii = True)
 
 
-def download(url:str, download_path:str) -> bool:
-    command = ['aria2c', '--conf-path', 'aria2.conf', '--dir', download_path, url]
-    subprocess.run(command, check=True)
+def download(url:str, download_path:str, file_name:str, headers:Dict[str, str]) -> None:
+    # Options go through stdin so that the login cookie never shows up in the process list
+    options = [url, f'  dir={download_path}', f'  out={file_name}']
+    options += [f'  header={name}: {value}' for name, value in headers.items()]
+    command = ['aria2c', '--conf-path', 'aria2.conf', '--input-file', '-']
+    subprocess.run(command, input='\n'.join(options) + '\n', text=True, check=True)
 
 
 def remove_file(file_path: str) -> None:
